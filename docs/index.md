@@ -2,7 +2,7 @@
 
 最新入口（自動更新）：
 
-- 台股（TW）：[./reports/tw/2026-W49](./reports/tw/2026-W49)
+- 台股（TW）：[./reports/tw/2026-W50](./reports/tw/2026-W50)
 - 美股（US）：[./reports/us/2026-W32](./reports/us/2026-W32)
 - YT-澔哥：[./reports/youtube/2026-W50](./reports/youtube/2026-W50)
 - 財經新聞快報：[./reports/finance_news/2026-W50](./reports/finance_news/2026-W50)
