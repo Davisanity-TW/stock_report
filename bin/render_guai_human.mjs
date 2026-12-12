@@ -28,7 +28,7 @@ if (news.length) {
   out.push('', '## 本集重點', '')
   news.forEach((item, index) => {
     out.push(`### ${index + 1}. ${item.title}`, '')
-    out.push(line('類別', item.category), line('來源時間', item.sourceRef), line('事件內容', item.event), line('主持人觀點', item.opinion), '')
+    out.push(`<div class="guai-meta"><span class="guai-tag">${item.category}</span> ${item.sourceRef}</div>`, '', item.event, '', '> **主持人觀點**', '>', `> ${item.opinion}`, '')
   })
 }
 

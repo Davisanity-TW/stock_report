@@ -1,0 +1,30 @@
+.guai-episode-header {
+  margin: 1.25rem 0 1.5rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid #dfc9f5;
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: #f5eaff;
+  color: #6d16b5;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.guai-meta {
+  margin: -0.45rem 0 0.8rem;
+  color: var(--vp-c-text-2);
+  font-size: 0.9rem;
+}
+
+.guai-tag {
+  display: inline-block;
+  margin-right: 0.55rem;
+  padding: 0.12rem 0.5rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 0.35rem;
+  background: var(--vp-c-bg-soft);
+  font-size: 0.82rem;
+}
+
+.vp-doc blockquote strong {
+  color: #2878d0;
+}
