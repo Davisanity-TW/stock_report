@@ -86,6 +86,7 @@ def _iter_items(data: dict):
         yield {
             "code": code,
             "name": r.get("name"),
+            "close": r.get("close"),
             "change_pct": r.get("pct"),
             "volume": r.get("volume_lots"),
             "inst_foreign": insti.get("foreign_lots"),
@@ -101,6 +102,23 @@ def _sum_inst(data: dict, key: str):
         v = it.get(key)
         if isinstance(v, (int, float)):
             total += v
+            ok = True
+    return total if ok else None
+
+
+def _sum_inst_amount_billion(data: dict, key: str):
+    """Sum net-flow value for the watchlist in NT$ hundred millions.
+
+    Institutional flow is stored as lots; multiplying by each stock's close
+    before summing avoids using a misleading single average price.
+    """
+    total = 0.0
+    ok = False
+    for it in _iter_items(data):
+        lots = it.get(key)
+        close = _to_float_maybe(it.get("close"))
+        if isinstance(lots, (int, float)) and close is not None:
+            total += float(lots) * close / 100000.0
             ok = True
     return total if ok else None
 
@@ -472,14 +490,20 @@ def main():
         idx_line = f"- 大盤（加權指數）：收 {close:,.2f} 點，{chg:+g} 點（{chgp:+.2f}%）。"
 
     # Institutions: sums over watchlist items only
-    f_sum = _sum_inst(data, "inst_foreign")
-    it_sum = _sum_inst(data, "inst_investment_trust")
-    d_sum = _sum_inst(data, "inst_dealer")
+    f_sum = _sum_inst_amount_billion(data, "inst_foreign")
+    it_sum = _sum_inst_amount_billion(data, "inst_investment_trust")
+    d_sum = _sum_inst_amount_billion(data, "inst_dealer")
 
     def _inst_line(label: str, v):
         if v is None:
             return f"- {label}：NA（追蹤清單彙總仍多為 NA；可能為來源尚未更新或抓取失敗）"
-        return f"- {label}（追蹤清單合計）：{int(v):,} 張"
+        if v > 0:
+            flow = f"買超 {v:.2f} 億元"
+        elif v < 0:
+            flow = f"賣超 {abs(v):.2f} 億元"
+        else:
+            flow = "買賣超 0.00 億元"
+        return f"- {label}（追蹤清單合計）：{flow}"
 
     # News
     news_block = []

@@ -73,6 +73,15 @@ def fmt_pct(x):
         return "NA"
 
 
+def fmt_amount_billion(net_lots, close):
+    """Convert net lots (1 lot = 1,000 shares) × close to NT$ billion."""
+    if net_lots is None or close is None:
+        return "NA"
+    try:
+        amount = float(net_lots) * float(close) / 100000.0
+        return f"{amount:+.2f}"
+    except Exception:
+        return "NA"
 def main():
     if len(sys.argv) < 2:
         print("Usage: tw_make_table.py /path/to/tw-data.json", file=sys.stderr)
@@ -89,9 +98,9 @@ def main():
         "漲跌",
         "漲跌幅",
         "成交量(張)",
-        "外資買賣超(張)",
-        "投信買賣超(張)",
-        "自營商買賣超(張)",
+        "外資買賣超(億元)",
+        "投信買賣超(億元)",
+        "自營商買賣超(億元)",
     ]
 
     print("| " + " | ".join(header) + " |")
@@ -111,9 +120,9 @@ def main():
             fmt(r.get("change")),
             fmt_pct(r.get("pct")),
             fmt(r.get("volume_lots")),
-            fmt(insti.get("foreign_lots")),
-            fmt(insti.get("it_lots")),
-            fmt(insti.get("dealer_lots")),
+            fmt_amount_billion(insti.get("foreign_lots"), r.get("close")),
+            fmt_amount_billion(insti.get("it_lots"), r.get("close")),
+            fmt_amount_billion(insti.get("dealer_lots"), r.get("close")),
         ]
         print("| " + " | ".join(row) + " |")
 
